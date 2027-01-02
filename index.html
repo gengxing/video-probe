@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/video-probe/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="纯本地视频容器分析工具：解析 MP4/MOV、MKV/WebM、FLV、AVI 的 Box 结构、流参数、编码器配置、XMP、C2PA 内容凭证与 GB 45438 AIGC 元数据，文件不上传。">
+  <meta name="keywords" content="视频容器分析,MP4 解析,MKV,FLV,AVI,C2PA,AIGC,GB 45438,视频元数据,Box 结构,XMP,VideoProbe">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://gengxing.github.io/video-probe/">
+
+  <!-- Open Graph / Twitter 分享卡片（只写绝对地址，不加载外部资源） -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VideoProbe">
+  <meta property="og:title" content="VideoProbe — 视频容器分析工具｜MP4 / MKV / FLV / AVI / C2PA / AIGC 元数据">
+  <meta property="og:description" content="纯本地视频容器分析工具：解析 MP4/MOV、MKV/WebM、FLV、AVI 的 Box 结构、流参数、编码器配置、XMP、C2PA 内容凭证与 GB 45438 AIGC 元数据，文件不上传。">
+  <meta property="og:url" content="https://gengxing.github.io/video-probe/">
+  <meta property="og:image" content="https://gengxing.github.io/video-probe/icons/Icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="VideoProbe">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="VideoProbe — 视频容器分析工具｜MP4 / MKV / FLV / AVI / C2PA / AIGC 元数据">
+  <meta name="twitter:description" content="纯本地视频容器分析工具：解析 MP4/MOV、MKV/WebM、FLV、AVI 的 Box 结构、流参数、编码器配置、XMP、C2PA 内容凭证与 GB 45438 AIGC 元数据，文件不上传。">
+  <meta name="twitter:image" content="https://gengxing.github.io/video-probe/icons/Icon-512.png">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="VideoProbe">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon: SVG first, PNG fallback -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>VideoProbe — 视频容器分析工具｜MP4 / MKV / FLV / AVI / C2PA / AIGC 元数据</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- 结构化数据：与页面文案、README 功能表一致，不写会过期的版本号 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VideoProbe",
+    "alternateName": "video-probe",
+    "description": "纯本地视频容器分析工具：解析 MP4/MOV、MKV/WebM、FLV、AVI 的 Box 结构、流参数、编码器配置、XMP、C2PA 内容凭证与 GB 45438 AIGC 元数据，文件不上传。",
+    "url": "https://gengxing.github.io/video-probe/",
+    "image": "https://gengxing.github.io/video-probe/icons/Icon-512.png",
+    "applicationCategory": "MultimediaApplication",
+    "applicationSubCategory": "Video Container Analyzer",
+    "operatingSystem": "Web, Windows, macOS",
+    "browserRequirements": "Requires a modern browser with WebAssembly support",
+    "inLanguage": ["zh-CN", "zh-Hant", "en"],
+    "isAccessibleForFree": true,
+    "featureList": [
+      "容器格式检测：MP4/MOV/M4A、MKV/WebM、FLV、AVI、H.264 裸流",
+      "Box/Element 结构树与字段详情",
+      "流参数与数据包列表",
+      "十六进制视图",
+      "容器元数据与 XMP 提取",
+      "编码器配置：H.264、HEVC、VVC、AV1、VP9、AAC",
+      "H.264/AVC 解码分析（桌面版）与 HEVC/VVC/AV1/VP9 编码参数解析",
+      "C2PA 内容凭证解析（JUMBF/CBOR）",
+      "GB 45438-2025 AIGC 元数据隐式标识判定",
+      "纯客户端解析，文件不上传"
+    ]
+  }
+  </script>
+
+  <!--
+    首帧前的主题解析：必须在样式与启动页绘制之前同步执行。
+    口径与 lib/ui/theme_mode.dart 一致；启动页不渲染文案，也不读取界面语言。
+    详见 docs/design-system.md「Web 启动页（HTML 壳）」。
+  -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+
+      function readSetting(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (error) {
+          return null;
+        }
+      }
+
+      var savedTheme = readSetting('ui.theme');
+      if (savedTheme !== 'light' && savedTheme !== 'dark') savedTheme = null;
+      var lightMedia = window.matchMedia
+        ? window.matchMedia('(prefers-color-scheme: light)')
+        : null;
+
+      function applyTheme() {
+        root.setAttribute(
+          'data-theme',
+          savedTheme || (lightMedia && lightMedia.matches ? 'light' : 'dark')
+        );
+      }
+
+      applyTheme();
+      if (!savedTheme && lightMedia) {
+        if (lightMedia.addEventListener) {
+          lightMedia.addEventListener('change', applyTheme);
+        } else if (lightMedia.addListener) {
+          lightMedia.addListener(applyTheme);
+        }
+      }
+    })();
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --vp-bg: #000000;
+      --vp-accent: #63E2B7;
+      --vp-accent-track: rgba(99, 226, 183, 0.18);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --vp-bg: #FFFFFF;
+      --vp-accent: #0B7A5C;
+      --vp-accent-track: rgba(11, 122, 92, 0.18);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--vp-bg);
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* 供搜索引擎与读屏读取的静态正文（见 docs/design-system.md §12.7），不占布局 */
+    .vp-sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    #vp-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+      background: var(--vp-bg);
+      transition: opacity 180ms ease;
+    }
+
+    #vp-splash.vp-splash--leaving {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .vp-splash__content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: min(220px, 64vw);
+    }
+
+    .vp-splash__logo {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .vp-splash__logo--light {
+      display: none;
+    }
+
+    :root[data-theme="light"] .vp-splash__logo--dark {
+      display: none;
+    }
+
+    :root[data-theme="light"] .vp-splash__logo--light {
+      display: block;
+    }
+
+    .vp-splash__status {
+      margin-top: 28px;
+    }
+
+    .vp-splash__progress {
+      position: relative;
+      width: 160px;
+      height: 2px;
+      overflow: hidden;
+      border-radius: 1px;
+      background: var(--vp-accent-track);
+    }
+
+    .vp-splash__progress span {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 40%;
+      border-radius: 1px;
+      background: var(--vp-accent);
+      animation: vp-splash-sweep 1.2s ease-in-out infinite;
+    }
+
+    @keyframes vp-splash-sweep {
+      from {
+        transform: translateX(-120%);
+      }
+      to {
+        transform: translateX(250%);
+      }
+    }
+
+    .vp-splash__retry {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      margin-top: 16px;
+      padding: 0;
+      border: 1px solid var(--vp-accent);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--vp-accent);
+      cursor: pointer;
+    }
+
+    .vp-splash__retry[hidden] {
+      display: none;
+    }
+
+    .vp-splash__retry svg {
+      display: block;
+      width: 16px;
+      height: 16px;
+    }
+
+    .vp-splash__retry:hover {
+      background: var(--vp-accent-track);
+    }
+
+    .vp-splash__retry:focus-visible {
+      outline: 2px solid var(--vp-accent);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vp-splash__progress span {
+        width: 100%;
+        opacity: 0.45;
+        animation: none;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 可抓取正文：CanvasKit 绘制后搜索引擎读不到应用正文，这里保留静态描述（规范见 docs/design-system.md §12.7） -->
+  <div id="vp-seo" class="vp-sr-only" aria-hidden="true">
+    <h1>VideoProbe — 视频容器分析工具</h1>
+    <p>VideoProbe 是纯本地的视频容器分析工具，在浏览器内解析 MP4/MOV/M4A（ISOBMFF）、MKV/WebM（EBML）、FLV 与 AVI（RIFF）文件：查看 Box 结构树、流参数、数据包、十六进制视图、容器元数据与 XMP、编码器配置、C2PA 内容凭证以及 GB 45438-2025 的 AIGC 隐式标识。文件只在浏览器本机读取，不会上传。</p>
+    <h2>主要能力</h2>
+    <ul>
+      <li>容器格式检测：MP4 / MOV / M4A、MKV / WebM、FLV、AVI 与 H.264 Annex-B 裸流</li>
+      <li>结构与元数据：Box 树、流信息表、数据包列表、十六进制视图、MP4 ilst、FLV onMetaData、AVI INFO、XMP</li>
+      <li>编码器配置：H.264、HEVC、VVC、AV1、VP9、AAC；HEVC / VVC / AV1 / VP9 支持编码参数解析</li>
+      <li>解码分析：H.264/AVC 帧级解码与宏块分析（仅桌面版）；H.264 / HEVC / VVC 的 NAL 与 AV1 的 OBU 视图</li>
+      <li>C2PA 内容凭证：JUMBF 超盒与 CBOR 解析（Web 版只解析，不执行签名校验）</li>
+      <li>AIGC 元数据标识：按 GB 45438-2025 附录 E 解析并判定</li>
+      <li>纯客户端处理：不依赖后端、文件不上传、无遥测、无第三方统计脚本</li>
+    </ul>
+    <p>界面支持简体中文、繁體中文与 English。</p>
+  </div>
+
+  <div id="vp-splash" class="vp-splash" aria-busy="true">
+    <div class="vp-splash__content">
+      <img class="vp-splash__logo vp-splash__logo--dark" src="splash/logo.svg" alt="VideoProbe" width="804" height="132">
+      <img class="vp-splash__logo vp-splash__logo--light" src="splash/logo-light.svg" alt="VideoProbe" width="804" height="132">
+      <div class="vp-splash__status">
+        <div class="vp-splash__progress" aria-hidden="true"><span></span></div>
+      </div>
+      <button type="button" class="vp-splash__retry" data-splash-retry aria-label="Reload" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+          <path d="M21 3v5h-5"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!--
+    启动页在 Flutter 第一帧后淡出并移除；慢加载时提供无文字的重载图标按钮。
+    必须在 flutter_bootstrap.js 之前注册，避免错过 flutter-first-frame。
+  -->
+  <script>
+    (function () {
+      var splash = document.getElementById('vp-splash');
+      if (!splash) return;
+      var retry = splash.querySelector('[data-splash-retry]');
+
+      var slowTimer = window.setTimeout(function () {
+        retry.hidden = false;
+      }, 30000);
+      var removeTimer = 0;
+      var finished = false;
+
+      function remove() {
+        if (finished) return;
+        finished = true;
+        window.clearTimeout(slowTimer);
+        window.clearTimeout(removeTimer);
+        if (splash.parentNode) splash.parentNode.removeChild(splash);
+      }
+
+      function onTransitionEnd(event) {
+        if (event.target !== splash || event.propertyName !== 'opacity') return;
+        splash.removeEventListener('transitionend', onTransitionEnd);
+        remove();
+      }
+
+      function dismiss() {
+        if (finished || splash.classList.contains('vp-splash--leaving')) return;
+        window.clearTimeout(slowTimer);
+        try {
+          performance.mark('vp:first-frame');
+        } catch (error) {
+          // 旧浏览器没有 performance.mark，不影响交接。
+        }
+        splash.addEventListener('transitionend', onTransitionEnd);
+        splash.classList.add('vp-splash--leaving');
+        removeTimer = window.setTimeout(remove, 400);
+      }
+
+      retry.addEventListener('click', function () {
+        window.location.reload();
+      });
+      window.addEventListener('flutter-first-frame', dismiss);
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

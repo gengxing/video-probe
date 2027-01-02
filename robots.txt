@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gengxing.github.io/video-probe/sitemap.xml

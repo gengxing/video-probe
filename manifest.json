@@ -1,0 +1,44 @@
+{
+    "name": "VideoProbe",
+    "short_name": "VideoProbe",
+    "description": "纯本地视频容器分析工具：解析 MP4/MOV、MKV/WebM、FLV、AVI 的 Box 结构、流参数、编码器配置、XMP、C2PA 内容凭证与 GB 45438 AIGC 元数据，文件不上传。",
+    "lang": "zh-CN",
+    "dir": "ltr",
+    "categories": ["utilities", "developer"],
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#000000",
+    "theme_color": "#63e2b7",
+    "orientation": "any",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        },
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
